@@ -24,7 +24,10 @@ def check_availability(room, start, duration_minutes, bookings, blocked_rooms, n
 
     # AC2 / AC6
     if duration_minutes <= 0 or duration_minutes > MAX_DURATION_MINUTES:
-        return False, "Invalid duration."
+                return False, (
+            f"Duration must be between 1 and {MAX_DURATION_MINUTES} minutes "
+            f"(got {duration_minutes})."
+        )
 
     # AC4
     if room in blocked_rooms:
